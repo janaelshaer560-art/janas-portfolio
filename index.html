@@ -20,6 +20,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 #ld b{font:800 clamp(2.4rem,9vw,6rem)/1 Syne,sans-serif;background:linear-gradient(90deg,var(--pink),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
 #ld i{font-style:normal;color:var(--mut);font-size:.9rem;letter-spacing:.3em}
 .loader-head{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:nowrap}
+.loader-name{display:inline-flex;flex-direction:column;line-height:.82;text-align:left}
+.loader-name span:last-child{-webkit-text-stroke:1px transparent}
 .loader-id{font-size:.72rem;letter-spacing:.18em;color:var(--lime);border:1px solid var(--lime);border-radius:99px;padding:7px 10px;white-space:nowrap}
 #bar{width:min(260px,60vw);height:2px;background:var(--line)}#bar span{display:block;height:100%;width:0;background:var(--lime)}
 .logo{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:5vw;z-index:61;height:52px;padding:6px 12px;background:#eeefe9;border-radius:14px;display:flex;align-items:center;transition:transform .3s}.logo:hover{transform:rotate(-4deg) scale(1.06)}.logo img{height:100%;width:auto;display:block}
@@ -28,6 +30,7 @@ nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transf
 nav a{padding:8px 16px;border-radius:99px;font-size:.85rem;color:var(--mut);white-space:nowrap;transition:.25s}
 nav a:hover{color:var(--bg);background:var(--lime)}
 nav a.cta{background:var(--pink);color:#fff}
+nav a.active{background:var(--lime);color:var(--bg)}
 /* hero */
 #top{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 6vw 60px;overflow:hidden;background:radial-gradient(60% 50% at 75% 40%,rgba(123,92,255,.3),transparent),radial-gradient(40% 40% at 10% 90%,rgba(255,61,134,.22),transparent)}
 #c{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y}
@@ -59,6 +62,7 @@ h1 .o{-webkit-text-stroke:2px var(--ink);color:transparent}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* sections */
 section.s{padding:110px 6vw;max-width:1300px;margin:auto}
+section.s,#top,#contact{scroll-margin-top:150px}
 .k{color:var(--lime);letter-spacing:.3em;font-size:.78rem;margin-bottom:14px}
 h2{font-size:clamp(2.4rem,6vw,4.6rem);margin-bottom:44px;overflow-wrap:anywhere}
 h2 em{font-style:normal;color:var(--pink)}
@@ -98,8 +102,9 @@ h2 em{font-style:normal;color:var(--pink)}
 footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px 6vw 50px}
 @media(max-width:800px){
  .logo{height:42px;left:4vw}
- nav{top:calc(62px + env(safe-area-inset-top,0px));left:3vw;right:3vw;transform:none;max-width:none;width:94vw;padding:4px;justify-content:space-between;gap:1px;overflow:hidden}
- nav a{padding:7px 5px;font-size:.68rem;flex:1;text-align:center}
+ nav{top:calc(62px + env(safe-area-inset-top,0px));left:3vw;right:3vw;transform:none;max-width:none;width:94vw;padding:5px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:hidden;border-radius:18px}
+ nav a{padding:8px 4px;font-size:.72rem;flex:none;text-align:center;width:100%}
+ nav a.cta{grid-column:3/5}
  #top{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-top:140px;min-height:auto}
  #c{position:relative;inset:auto;height:420px;width:100%;margin:12px 0 0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%);mask-image:linear-gradient(to bottom,transparent,#000 8%)}
  .hero{max-width:100%;pointer-events:auto}
@@ -108,7 +113,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px 6vw 50px}
  .loader-id{font-size:.58rem;padding:6px 7px}
  h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
  h1 .name-line{flex-direction:row;align-items:center}
- h1 .name-space{display:inline-block;width:.18em;flex-basis:.18em}
+ h1 .name-space{display:inline-block;width:.28em;flex-basis:.28em}
  h1 .l{-webkit-text-stroke-width:1px}
  .sub{line-height:1.35;margin-top:18px}
  .lead{font-size:.95rem;line-height:1.55}
@@ -130,7 +135,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px 6vw 50px}
 </style>
 </head>
 <body>
-<div id="ld"><img id="lg2" alt="Jana logo" style="height:90px;background:#eeefe9;padding:8px 14px;border-radius:20px"><div class="loader-head"><b>JANA ELSHAER</b><span class="loader-id">ID · 2027 · EGYPT</span></div><div id="bar"><span></span></div><i id="pc">0%</i></div>
+<div id="ld"><img id="lg2" alt="Jana logo" style="height:90px;background:#eeefe9;padding:8px 14px;border-radius:20px"><div class="loader-head"><b class="loader-name"><span>JANA</span><span>ELSHAER</span></b><span class="loader-id">ID · 2027 · EGYPT</span></div><div id="bar"><span></span></div><i id="pc">0%</i></div>
 
 <a class="logo" href="#top"><img id="lg1" alt="Jana logo"></a>
 <nav>
@@ -255,6 +260,16 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
   if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
  });
 });
+var navLinks=document.querySelectorAll('nav a[href^="#"]');
+var navSections=[...navLinks].map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+function updateActiveNav(){
+ var fromTop=140;
+ var current=navSections[0];
+ navSections.forEach(function(section){if(section.getBoundingClientRect().top<=fromTop)current=section});
+ navLinks.forEach(function(a){a.classList.toggle('active',document.querySelector(a.getAttribute('href'))===current)});
+}
+addEventListener('scroll',updateActiveNav,{passive:true});
+updateActiveNav();
 // card tilt + glow
 document.querySelectorAll('.card').forEach(function(c){
  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform='perspective(800px) rotateY('+(x-.5)*12+'deg) rotateX('+(.5-y)*12+'deg) translateY(-6px)'});
@@ -294,8 +309,7 @@ function tex(front){
   if(PH.complete&&PH.naturalWidth){var sc=Math.max(440/PH.naturalWidth,500/PH.naturalHeight),w=PH.naturalWidth*sc,h=PH.naturalHeight*sc;x.drawImage(PH,36+(440-w)/2,80+(500-h)*.1,w,h)}
   x.restore();
   rr(x,36,80,440,500,34);x.lineWidth=5;x.strokeStyle='#c6ff4a';x.stroke();
-  x.fillStyle='#fff';x.font='800 42px Syne,sans-serif';x.fillText('JANA ELSHAER',36,648);
-  x.fillStyle='#c6ff4a';x.font='600 15px "Space Grotesk",sans-serif';x.fillText('ID · 2027 · EGYPT',372,648);
+  x.fillStyle='#fff';x.font='800 36px Syne,sans-serif';x.fillText('JANA ELSHAER',36,648);
   x.fillStyle='#c6ff4a';x.font='600 22px "Space Grotesk",sans-serif';x.fillText('FULLSTACK × AI AUTOMATION',38,694);
  }else{
   x.fillStyle='rgba(198,255,74,.12)';x.font='800 560px Syne,sans-serif';x.textAlign='center';x.fillText('J',256,560);x.textAlign='left';
